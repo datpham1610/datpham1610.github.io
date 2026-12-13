@@ -33,8 +33,8 @@ h2{font-size:clamp(34px,4.6vw,56px);text-wrap:balance}
 .bw .bar i{width:9px;height:9px;border-radius:50%;background:#555;flex:none}
 .bw .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bw img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;object-position:top}
-.ph{background:var(--frame);border-radius:26px;padding:7px;box-shadow:0 18px 40px -20px rgb(0 0 0/.5)}
-.ph img{display:block;width:100%;aspect-ratio:9/18.5;object-fit:cover;object-position:top;border-radius:20px;background:#fff}
+.ph{background:#0e0e0e;border-radius:30px;padding:6px;box-shadow:0 0 0 1px light-dark(transparent,#3a3a3a),0 22px 44px -22px rgb(0 0 0/.55)}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:460/995;border-radius:24px;background:#fff}
 .fx .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .fx .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -68,8 +68,8 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
 .stage{position:relative;aspect-ratio:1/1.02;max-width:600px;justify-self:end;width:100%}
 .stage>*{position:absolute;will-change:transform}
 .stage .bw{width:88%;right:0;top:4%;rotate:-2deg}
-.stage .ph.a{width:33%;left:0;bottom:0;rotate:4deg}
-.stage .ph.b{width:27%;right:5%;bottom:3%;rotate:-5deg}
+.stage .ph.a{width:31%;left:2%;bottom:0;rotate:3deg}
+.stage .ph.b{width:27%;right:4%;bottom:2%;rotate:-4deg}
 .stick{width:116px;height:116px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;left:30%;top:56%;rotate:-12deg;padding:10px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{justify-self:stretch;max-width:560px;order:2}.hero .copy{display:contents}.hero .top{order:1}.stats{order:3;margin-top:8px}}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stick{width:92px;height:92px;font-size:13px}}
@@ -115,13 +115,12 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
 .built{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--hair)}
 .built li{padding:12px 0 12px 28px;border-bottom:1px solid var(--hair);position:relative}
 .built li::before{content:"";position:absolute;left:0;top:20px;width:14px;height:3px;background:var(--red)}
-.fan{position:relative;height:clamp(420px,46vw,600px)}
-.fan .ph{position:absolute;width:clamp(150px,17vw,220px);top:50%;left:50%}
-.fan .ph:nth-child(1){translate:-130% -46%;rotate:-7deg}
-.fan .ph:nth-child(2){translate:-50% -52%;z-index:2}
-.fan .ph:nth-child(3){translate:30% -46%;rotate:7deg}
-.fan .ph::after{content:attr(data-c);position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:13px;color:var(--soft);font-weight:600}
-@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.fan{height:clamp(380px,100vw,520px)}.fan .ph{width:clamp(120px,32vw,200px)}}
+.fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start;padding-top:32px}
+.fan figure{margin:0}
+.fan figure:nth-child(2){transform:translateY(-32px)}
+.fan figcaption{margin-top:12px;font-size:14px;font-weight:600;color:var(--soft);text-align:center}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.fan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:8px 2px 12px;margin-inline:-2px}.fan figure{flex:0 0 62%;scroll-snap-align:start}.fan figure:nth-child(2){transform:none}}
 .scan{background:var(--ink);color:var(--bg);margin-top:clamp(48px,6vw,88px);padding:clamp(24px,4vw,48px)}
 .scan h4{margin:0;font-size:clamp(26px,3vw,38px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05}
 .scan .sub{margin:10px 0 0;opacity:.75;max-width:60ch}
@@ -134,7 +133,7 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 .case2{margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;border-top:1px solid var(--hair);padding-top:clamp(32px,4vw,56px)}
-.case2 .ph{width:100%;max-width:220px;rotate:-3deg}
+.case2 .ph{width:100%;max-width:220px}
 .case2 h3{font-size:clamp(30px,3.4vw,44px)}
 .case2 .btn{margin-top:22px}
 @media(max-width:640px){.case2{grid-template-columns:minmax(0,1fr)}.case2 .ph{max-width:180px}}
@@ -155,9 +154,9 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
       </ul>
     </div>
     <div class="fan">
-      <div class="ph" data-c="Linking an order"><img src="img/eco-partner-link.jpg" alt="Order linking screen: find an order and link it to the device check result" loading="lazy"></div>
-      <div class="ph" data-c="Quote and grade"><img src="img/eco-partner-quote.jpg" alt="Device quote screen with grade, expected price and a condition mismatch warning" loading="lazy"></div>
-      <div class="ph" data-c="E-contract details"><img src="img/eco-partner-customer.jpg" alt="Customer details form for signing the e-contract" loading="lazy"></div>
+      <figure><div class="ph"><img src="img/eco-partner-link.jpg" alt="Order linking screen: find an order and link it to the device check result" loading="lazy"></div><figcaption>Linking an order</figcaption></figure>
+      <figure><div class="ph"><img src="img/eco-partner-quote.jpg" alt="Device quote screen with grade, expected price and a condition mismatch warning" loading="lazy"></div><figcaption>Quote and grade</figcaption></figure>
+      <figure><div class="ph"><img src="img/eco-partner-customer.jpg" alt="Customer details form for signing the e-contract" loading="lazy"></div><figcaption>E-contract details</figcaption></figure>
     </div>
   </article>
   <div class="scan">
