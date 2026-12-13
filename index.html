@@ -36,8 +36,11 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12
 nav b{font-weight:800;margin-right:auto}
 nav a{text-decoration:none;color:var(--soft);font-weight:600;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--route)}
+#prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--route);transform:scaleX(0);transform-origin:0 50%}
+.fx .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.fx .rv.in{opacity:1;transform:none}
 </style>
-<nav><div class="wrap"><b>Dat Pham</b><a href="#about">About</a><a href="#route">Experience</a><a href="#skills">Skills</a><a href="#work">Apps</a><a href="#sites">Websites</a><a href="#contact">Contact</a></div></nav>
+<nav><div id="prog" aria-hidden="true"></div><div class="wrap"><b>Dat Pham</b><a href="#about">About</a><a href="#route">Experience</a><a href="#skills">Skills</a><a href="#work">Apps</a><a href="#sites">Websites</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .hero{background:var(--sea);padding:0}
@@ -109,10 +112,13 @@ svg text{paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:r
 .when{font-weight:800;font-size:15px;text-align:right;white-space:nowrap;padding-top:3px}
 .dot{width:20px;height:20px;border-radius:50%;border:4px solid var(--route);background:var(--panel);margin-top:2px;position:relative;z-index:1}
 .stops li.now .dot{background:var(--route)}
+.stops::after{content:"";position:absolute;left:calc(9em + 9px);top:10px;width:3px;height:calc((100% - 20px) * var(--tl,0));background:var(--route);transform:translateX(-0px)}
+.dot{transition:background .3s,transform .3s}
+.dot.on{background:var(--route);transform:scale(1.15)}
 .stops h3{font-size:24px}
 .stops p{margin:4px 0 0;color:var(--soft)}
 .stops .t{color:var(--ink);font-weight:600}
-@media(max-width:600px){.stops::before{left:9px}.stops li{grid-template-columns:20px minmax(0,1fr)}.when{grid-column:2;text-align:left;order:-1;padding:0}.dot{grid-row:1/3;grid-column:1}}
+@media(max-width:600px){.stops::before,.stops::after{left:9px}.stops li{grid-template-columns:20px minmax(0,1fr)}.when{grid-column:2;text-align:left;order:-1;padding:0}.dot{grid-row:1/3;grid-column:1}}
 </style>
 <section class="band route" id="route"><div class="wrap">
   <h2>Experience</h2>
@@ -256,10 +262,33 @@ svg text{paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:r
 .site .tags span{font-size:13px;padding:3px 10px}
 .site a.go{font-weight:700;color:var(--route);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .site a.go:hover,.site a.go:focus-visible{text-decoration:underline}
+.hint{display:none;align-items:center;gap:12px;margin:-12px 0 22px;color:var(--soft);font-size:15px}
+.hint i{flex:0 0 160px;height:3px;background:var(--rule);position:relative;overflow:hidden;border-radius:2px}
+.hint i::after{content:"";position:absolute;inset:0;background:var(--route);transform:scaleX(var(--sp,0));transform-origin:0 50%}
+.sites.pin{padding-block:0;overflow-x:clip}
+.sites.pin .wrap{position:sticky;top:var(--nh,56px);min-height:calc(100vh - var(--nh,56px));display:flex;flex-direction:column;justify-content:center;padding-block:28px;overflow:visible}
+.sites.pin .hint{display:flex}
+.sites.pin .sgrid{display:flex;gap:16px;align-items:flex-start;will-change:transform}
+.ls{display:grid;gap:12px}
+.sites.pin .site{flex:0 0 min(900px,74vw);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.sites.pin .site .hd{display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.sites.pin .site .hd h3{font-size:30px}
+.sites.pin .ls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.sites.pin .ls>div:only-child{grid-column:1/-1}
+.sites.pin .ls>div:only-child ul{columns:2;column-gap:28px;display:block}
+.sites.pin .ls>div:only-child li{break-inside:avoid;margin-bottom:4px}
+.sites.pin .adm{border-top:0;padding-top:0;margin-top:0}
+.sites.pin .wrap{padding-block:16px}
+.sites.pin h2{margin-bottom:4px}
+.sites.pin .lead{margin-bottom:22px}
+.sites.pin .site .bd{padding:16px 22px 14px;gap:10px}
+.sites.pin .site ul{font-size:14px;gap:3px}
+.sites.pin .site a.go{min-height:36px}
 </style>
 <section class="band sites" id="sites"><div class="wrap">
   <h2>Websites</h2>
   <p class="lead">Full websites I built, mostly on WordPress. Each card lists what a visitor can do on the live site.</p>
+  <p class="hint" aria-hidden="true"><i></i>Keep scrolling to move through the sites</p>
   <div class="sgrid" id="sgrid"></div>
 </div></section>
 
@@ -326,7 +355,7 @@ const sites=[
   {n:"DUWA",k:"Manufacturer catalogue",u:"https://duwa.vn",c:"#c2501f",p:"Catalogue website for a sandal manufacturer that sells wholesale in Vietnam and abroad.",f:["Products grouped into three collections","Product filters and detail pages","Downloadable PDF catalogue","Vietnamese and English versions"],t:["WordPress","WooCommerce","Elementor","TranslatePress"]},
   {n:"The Kyura House",k:"Travel",u:"https://thekyurahouse.com",c:"#7a5a1d",p:"Small-group journeys to India, Nepal, Bhutan and Ladakh, many with a Buddhist theme.",f:["Tour listings with price and duration","Filters by month, trip type, age group and interests","Request form for a custom trip","Destinations, travel guides and photo gallery","Messenger and Zalo contact buttons"],t:["WordPress","Custom post types","Slider Revolution"]}
 ];
-document.getElementById("sgrid").innerHTML=sites.map(s=>`<article class="site"><div class="hd" style="--c:${esc(s.c)}"><span>${esc(s.k)}</span><h3>${esc(s.n)}</h3></div><div class="bd"><p>${esc(s.p)}</p><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${s.b?`<p class="adm">Behind the scenes</p><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div><a class="go" href="${esc(s.u)}">Visit ${esc(s.u.replace(/^https:\/\//,"").replace(/\/.*$/,""))} →</a></div></article>`).join("");
+document.getElementById("sgrid").innerHTML=sites.map(s=>`<article class="site"><div class="hd" style="--c:${esc(s.c)}"><span>${esc(s.k)}</span><h3>${esc(s.n)}</h3></div><div class="bd"><p>${esc(s.p)}</p><div class="ls"><div><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>${s.b?`<div><p class="adm">Behind the scenes</p><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div><div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div><a class="go" href="${esc(s.u)}">Visit ${esc(s.u.replace(/^https:\/\//,"").replace(/\/.*$/,""))} →</a></div></article>`).join("");
 
 const s=document.getElementById("mapsvg");
 const draw=()=>{
@@ -334,6 +363,7 @@ const draw=()=>{
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   const hills=[[.3,.62,.42],[.78,.3,.36],[.6,.9,.22]];
   let out="";
+  out+='<g class="topo">';
   hills.forEach(([cx,cy,r],hi)=>{
     const n=hi===2?4:7;
     const off=Array.from({length:8},()=>rnd()*.22);
@@ -348,6 +378,7 @@ const draw=()=>{
       out+=`<path d="${d}" fill="${fill}" fill-opacity="${k===n?.55:0}" stroke="var(--brown)" stroke-opacity="${.25+.4*(1-k/n)}" stroke-width="${k%3?1:1.8}"/>`;
     }
   });
+  out+="</g>";
   const P=jobs.map(j=>[j.x*W,j.y*H]);
   const mid=(a,b,bend)=>[(a[0]+b[0])/2+bend*(b[1]-a[1]),(a[1]+b[1])/2-bend*(b[0]-a[0])];
   const c1=mid(P[0],P[1],.25),c2=mid(P[1],P[2],-.2);
@@ -379,6 +410,57 @@ const sh=document.getElementById("shots");
 const go=d=>{const f=sh.querySelector("figure");if(f)sh.scrollBy({left:d*(f.offsetWidth+14),behavior:"smooth"});};
 document.getElementById("prev").addEventListener("click",()=>go(-1));
 document.getElementById("next").addEventListener("click",()=>go(1));
+
+const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const navEl=document.querySelector("nav"),prog=document.getElementById("prog");
+const stops=document.getElementById("stops");
+const sec=document.getElementById("sites"),swrap=sec.querySelector(".wrap"),sgrid=document.getElementById("sgrid"),hint=sec.querySelector(".hint i");
+let pinned=false,over=0;
+
+if(motion&&"IntersectionObserver" in window){
+  const sel=["section h2",".about p",".facts>div","#stops>li",".groups>div",".feat",".card",".steps>div","footer .wrap>div"];
+  const els=document.querySelectorAll(sel.join(","));
+  els.forEach(el=>{el.classList.add("rv");const i=[...el.parentNode.children].indexOf(el);el.style.transitionDelay=(i%4)*80+"ms";});
+  document.documentElement.classList.add("fx");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px"});
+  els.forEach(el=>io.observe(el));
+}
+
+const setupPin=()=>{
+  sec.classList.remove("pin");sec.style.height="";sgrid.style.transform="";pinned=false;
+  if(!motion||innerWidth<1000||!matchMedia("(pointer: fine)").matches)return;
+  const nh=navEl.offsetHeight;document.documentElement.style.setProperty("--nh",nh+"px");
+  sec.classList.add("pin");
+  over=sgrid.scrollWidth-sgrid.clientWidth;
+  if(over<40||swrap.scrollHeight>innerHeight-nh+2){sec.classList.remove("pin");return;}
+  sec.style.height=(innerHeight-nh+over)+"px";pinned=true;
+};
+
+const onScroll=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
+  const line=innerHeight*0.6,r=stops.getBoundingClientRect();
+  stops.style.setProperty("--tl",Math.max(0,Math.min(1,(line-r.top)/r.height)).toFixed(3));
+  stops.querySelectorAll(".dot").forEach(d=>d.classList.toggle("on",d.getBoundingClientRect().top<line));
+  if(motion){const t=document.querySelector("#mapsvg .topo");if(t&&scrollY<innerHeight*1.2)t.style.transform="translateY("+(scrollY*0.12).toFixed(1)+"px)";}
+  if(pinned){
+    const p=Math.max(0,Math.min(1,(navEl.offsetHeight-sec.getBoundingClientRect().top)/over));
+    sgrid.style.transform="translateX("+(-p*over).toFixed(1)+"px)";
+    hint.style.setProperty("--sp",p.toFixed(3));
+  }
+};
+let tick=false;
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;onScroll();});}},{passive:true});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{setupPin();onScroll();},150);});
+sgrid.addEventListener("focusin",e=>{
+  if(!pinned)return;const card=e.target.closest(".site");if(!card)return;
+  const p=Math.min(1,card.offsetLeft/over);
+  const top=sec.getBoundingClientRect().top+scrollY-navEl.offsetHeight;
+  scrollTo({top:top+p*over});
+});
+setupPin();onScroll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{setupPin();onScroll();});
+
 sh.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}if(e.key==="ArrowRight"){go(1);e.preventDefault()}});
 
 
