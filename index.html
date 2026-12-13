@@ -272,16 +272,13 @@ footer p{margin:12px 0 0;max-width:46ch;opacity:.85}
 .contact{display:grid;gap:10px;font-size:17px}
 .contact a{color:var(--land);font-weight:700;overflow-wrap:anywhere}
 .contact span{display:block;font-size:14px;opacity:.7;font-weight:400}
-.copy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.copy button{min-height:44px;padding:0 16px;border-radius:4px;border:2px solid var(--land);background:transparent;color:var(--land);font:700 15px Overpass,system-ui,sans-serif;cursor:pointer}
-.copy button:focus-visible{outline:3px solid var(--route);outline-offset:2px}
 .fine{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent);padding-top:16px;font-size:14px;opacity:.7}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer class="band" id="contact"><div class="wrap">
   <div><h2>Building an app or a store?</h2><p>I'm open to mobile and WordPress projects. Email is the quickest way to reach me.</p></div>
   <div class="contact">
-    <div><span>Email</span><div class="copy"><a href="mailto:datpham16102000@gmail.com">datpham16102000@gmail.com</a><button type="button" id="cp">Copy</button></div></div>
+    <div><span>Email</span><a href="mailto:datpham16102000@gmail.com">datpham16102000@gmail.com</a></div>
     <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/dat-pham-3b8aa6303/">linkedin.com/in/dat-pham-3b8aa6303</a></div>
     <div><span>Based in</span>Ho Chi Minh City, Vietnam</div>
   </div>
@@ -384,12 +381,7 @@ document.getElementById("prev").addEventListener("click",()=>go(-1));
 document.getElementById("next").addEventListener("click",()=>go(1));
 sh.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}if(e.key==="ArrowRight"){go(1);e.preventDefault()}});
 
-const b=document.getElementById("cp");
-b.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText("datpham16102000@gmail.com");b.textContent="Copied";}
-  catch(e){b.textContent="Select the address to copy";}
-  setTimeout(()=>b.textContent="Copy",2000);
-});
+
 }
 </script>
 </body>
