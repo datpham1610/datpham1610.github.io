@@ -207,7 +207,12 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
 .site .bw{grid-row:span 2}
 .site .k{font-size:15px;font-weight:700;color:var(--red);margin:0}
 .site h3{font-size:clamp(30px,3.2vw,42px);font-stretch:118%;margin-top:4px}
-.site .u{font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--red);display:inline-block;margin-top:10px;padding-bottom:1px}
+.site .u{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 6px 4px 0;font-weight:700;font-size:15px;text-decoration:none;isolation:isolate;transition:color .3s,padding .3s}
+.site .u::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);z-index:-1;transition:height .3s cubic-bezier(.2,.7,.2,1)}
+.site .u b{display:inline-block;font-weight:800;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.site .u:hover,.site .u:focus-visible{color:#fff;padding-left:8px;padding-right:10px;outline:none}
+.site .u:hover::before,.site .u:focus-visible::before{height:100%}
+.site .u:hover b,.site .u:focus-visible b{transform:translate(3px,-3px)}
 .site .p{margin:12px 0 0;color:var(--soft)}
 .site .t{margin:12px 0 0;font-size:14px;font-weight:600}
 .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;grid-column:2}
@@ -303,7 +308,7 @@ const host=u=>u.replace(/^https:\/\//,"").replace(/\/.*$/,"");
 const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
 document.getElementById("rail").innerHTML=sites.map(s=>`<article class="site">
 ${s.img?`<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><img src="img/${esc(s.img)}" alt="${esc(s.n)} home page" loading="lazy"></div>`:`<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><div class="tile">${esc(s.n)}</div></div>`}
-<div><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p class="p">${esc(s.p)}</p><a class="u" href="${esc(s.u)}">${esc(host(s.u))} ↗</a><p class="t">${esc(s.t)}</p></div>
+<div><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p class="p">${esc(s.p)}</p><a class="u" href="${esc(s.u)}">${esc(host(s.u))} <b aria-hidden="true">↗</b></a><p class="t">${esc(s.t)}</p></div>
 <div class="lists${s.b?"":" one"}"><div><h4>On the site</h4><ul>${li(s.f)}</ul></div>${s.b?`<div><h4>Behind the scenes</h4><ul>${li(s.b)}</ul></div>`:""}</div>
 </article>`).join("");
 
