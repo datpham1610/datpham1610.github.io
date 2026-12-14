@@ -35,6 +35,10 @@ h2{font-size:clamp(34px,4.6vw,56px);text-wrap:balance}
 .bw img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;object-position:top}
 .ph{background:#0e0e0e;border-radius:30px;padding:6px;box-shadow:0 0 0 1px light-dark(transparent,#3a3a3a),0 22px 44px -22px rgb(0 0 0/.55)}
 .ph img{display:block;width:100%;height:auto;aspect-ratio:460/995;border-radius:24px;background:#fff}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s cubic-bezier(.2,.7,.2,1)}
+.bw.tilt{box-shadow:var(--sx,0px) var(--sy,18px) 40px -22px rgb(0 0 0/.45)}
+.ph.tilt{box-shadow:0 0 0 1px light-dark(transparent,#3a3a3a),var(--sx,0px) var(--sy,22px) 44px -22px rgb(0 0 0/.55)}
+.tilt.on{transition:transform .12s linear,box-shadow .12s linear}
 .fx .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .fx .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -77,9 +81,10 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
 .hero{padding-top:28px}
 .hero .kicker{font-size:15px;margin-bottom:12px}
 .hero .lead{margin-top:16px;font-size:17px}
-.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.cta .btn{justify-content:center;padding:0 12px}
+.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.cta .btn{justify-content:center;padding:0 6px;font-size:15px}
 .cta .btn.r{grid-column:1/-1}
+.cta .dl{display:none}
 .stage{aspect-ratio:1/.8}
 .stage .bw{width:100%;top:0;right:0;rotate:0deg}
 .stage .ph.a,.stick{display:none}
@@ -96,7 +101,7 @@ nav a.mail{color:#fff;background:var(--red);padding:9px 16px}
       <p class="kicker"><i></i>Mobile &amp; web developer, Ho Chi Minh City</p>
       <h1>Dat<br>Pham</h1>
       <p class="lead">I build <em>Flutter apps</em> that store staff use every day, and <em>WordPress sites</em> that businesses run on. Mobile Application Developer at Orthian.</p>
-      <div class="cta"><a class="btn r" href="#work">See my work</a><a class="btn" href="mailto:datpham16102000@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/dat-pham-3b8aa6303/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="cta"><a class="btn r" href="#work">See my work</a><a class="btn" href="mailto:datpham16102000@gmail.com">Email me</a><a class="btn" href="Dat-Pham-CV.pdf" download><span class="dl">Download </span>CV</a><a class="btn" href="https://www.linkedin.com/in/dat-pham-3b8aa6303/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
     <div class="stats" id="stats">
       <div><b>2018</b><span><em class="lg">Building for the web since</em><em class="sm">Web since</em></span></div>
@@ -293,7 +298,7 @@ footer .row span{opacity:.85}
 <footer class="band" id="contact"><div class="wrap">
   <h2>Have an app<br>or a site to build?</h2>
   <a class="big" href="mailto:datpham16102000@gmail.com">datpham16102000@gmail.com</a>
-  <div class="row"><a href="https://www.linkedin.com/in/dat-pham-3b8aa6303/" target="_blank" rel="noopener">LinkedIn</a><span>Ho Chi Minh City, Vietnam</span><span>© 2026 Dat Pham</span></div>
+  <div class="row"><a href="Dat-Pham-CV.pdf" download>Download CV (PDF)</a><a href="https://www.linkedin.com/in/dat-pham-3b8aa6303/" target="_blank" rel="noopener">LinkedIn</a><span>Ho Chi Minh City, Vietnam</span><span>© 2026 Dat Pham</span></div>
 </div></footer>
 
 <script>
@@ -331,6 +336,19 @@ if(motion&&"IntersectionObserver" in window){
   els.forEach(el=>io.observe(el));
 }
 
+const tiltOK=()=>motion&&innerWidth>=900&&matchMedia("(hover: hover) and (pointer: fine)").matches;
+document.querySelectorAll(".stage .bw,.stage .ph,.fan .ph,.site .bw,.case2 .ph").forEach(el=>{
+  el.classList.add("tilt");
+  el.addEventListener("pointermove",e=>{
+    if(!tiltOK())return;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.setProperty("--ry",(x*12).toFixed(2)+"deg");el.style.setProperty("--rx",(-y*10).toFixed(2)+"deg");
+    el.style.setProperty("--sx",(-x*26).toFixed(1)+"px");el.style.setProperty("--sy",(20-y*18).toFixed(1)+"px");
+    el.classList.add("on");
+  });
+  el.addEventListener("pointerleave",()=>{el.classList.remove("on");["--rx","--ry","--sx","--sy"].forEach(v=>el.style.removeProperty(v));});
+});
+
 const setupPin=()=>{
   sec.classList.remove("pin");sec.style.height="";rail.style.transform="";pinned=false;
   if(!motion||innerWidth<1000||!matchMedia("(pointer: fine)").matches)return;
@@ -345,7 +363,7 @@ const setupPin=()=>{
 const onScroll=()=>{
   const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";
-  if(motion&&innerWidth>=600&&y<innerHeight*1.3)layers.forEach(l=>l.style.transform="translateY("+(y*parseFloat(l.dataset.d||0)).toFixed(1)+"px)");
+  if(motion&&innerWidth>=600&&y<innerHeight*1.3)layers.forEach(l=>l.style.translate="0 "+(y*parseFloat(l.dataset.d||0)).toFixed(1)+"px");
   if(pinned){
     const p=Math.max(0,Math.min(1,(nav.offsetHeight-sec.getBoundingClientRect().top)/over));
     rail.style.transform="translateX("+(-p*over).toFixed(1)+"px)";
