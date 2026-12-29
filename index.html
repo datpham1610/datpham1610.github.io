@@ -30,6 +30,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
+section:focus,footer:focus{outline:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.02}
@@ -374,6 +375,23 @@ const onScroll=()=>{
   let cur="";for(const a of links){const t=document.querySelector(a.getAttribute("href"));if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=a.getAttribute("href");}
   links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===cur));
 };
+let glide=0;
+const stopGlide=()=>{cancelAnimationFrame(glide);glide=0;};
+["wheel","touchstart","keydown","pointerdown"].forEach(e=>addEventListener(e,stopGlide,{passive:true}));
+document.querySelectorAll('a[href^="#"]:not(.skip)').forEach(a=>a.addEventListener("click",e=>{
+  const t=document.querySelector(a.getAttribute("href"));
+  if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();stopGlide();
+  const goal=()=>{const gap=t.id==="skills"?28:0;return Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,t.getBoundingClientRect().top+scrollY-nav.offsetHeight-gap));};
+  const from=scrollY,dur=Math.min(1100,500+Math.abs(goal()-from)*.1),t0=performance.now();
+  const step=now=>{
+    const k=Math.min(1,Math.max(0,(now-t0)/dur)),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    scrollTo(0,from+(goal()-from)*q);
+    if(k<1)glide=requestAnimationFrame(step);
+    else{glide=0;history.pushState(null,"",a.getAttribute("href"));t.tabIndex=-1;t.focus({preventScroll:true});}
+  };
+  glide=requestAnimationFrame(step);
+}));
 let tick=false;
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;onScroll();});}},{passive:true});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{setupPin();onScroll();},150);});
