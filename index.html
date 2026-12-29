@@ -26,7 +26,7 @@
    COLOUR white, black, signal red #e4002b, one grey; night #0e0e0e
    TYPE Archivo expanded 800 for display, Archivo for text
    LAYOUT laptop: name and stats left, collage right; phone: name, collage, stats */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0e0e0e,#f3f3f1);--soft:light-dark(#5c5c5c,#a3a3a3);--red:light-dark(#e4002b,#ff3350);--hair:light-dark(#dcdcdc,#2c2c2c);--panel:light-dark(#f3f3f1,#181818);--btn:#e4002b;--frame:light-dark(#0e0e0e,#2e2e2e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0e0e0e,#f3f3f1);--soft:light-dark(#5c5c5c,#a3a3a3);--red:light-dark(#d60028,#ff4a63);--hair:light-dark(#dcdcdc,#2c2c2c);--panel:light-dark(#f3f3f1,#181818);--btn:#dc0029;--inv:light-dark(#0e0e0e,#1f1f1f);--inv-ink:#f6f6f4;--frame:light-dark(#0e0e0e,#2e2e2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -93,7 +93,7 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 .stage .bw{width:88%;right:0;top:4%;rotate:-2deg}
 .stage .bw.two{width:62%;right:auto;left:0;top:auto;bottom:4%;rotate:2deg}
 .stage .ph.b{width:29%;right:3%;bottom:0;rotate:-4deg}
-.stick{z-index:3;width:116px;height:116px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;left:50%;top:47%;rotate:-12deg;padding:10px}
+.stick{z-index:3;width:116px;height:116px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;left:50%;top:47%;rotate:-12deg;padding:10px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{justify-self:stretch;max-width:560px;order:2}.hero .copy{display:contents}.hero .top{order:1}.stats{order:3;margin-top:8px}}
 .stats em{font-style:normal}.stats .sm{display:none}
 @media(max-width:600px){
@@ -139,9 +139,9 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 </div></header>
 
 <style>
-.now{background:var(--ink);color:var(--bg);padding:14px max(5vw,16px)}
+.now{background:var(--inv);color:var(--inv-ink);padding:14px max(5vw,16px)}
 .now .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:600}
-.now b{color:light-dark(#ff5a70,#c80026)}
+.now b{color:#ff5a70}
 </style>
 <div class="now"><div class="wrap"><span><b>Now</b> Mobile Application Developer at Orthian, since April 2024</span><span>Flutter, GetX, Firebase, WordPress, WooCommerce</span></div></div>
 
@@ -158,13 +158,14 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 .built li::before{content:"";position:absolute;left:0;top:20px;width:14px;height:3px;background:var(--red)}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .solo{background:var(--panel);display:grid;place-items:center;padding:clamp(28px,4vw,56px) 20px}
-.solo .ph{width:min(100%,270px)}
+.solo .ph{width:min(100%,250px)}
+@media(max-width:640px){.solo{padding:28px 20px}.solo .ph{width:200px}}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}}
-.scan{background:var(--ink);color:var(--bg);margin-top:clamp(48px,6vw,88px);padding:clamp(24px,4vw,48px)}
+.scan{background:var(--inv);color:var(--inv-ink);margin-top:clamp(48px,6vw,88px);padding:clamp(24px,4vw,48px)}
 .scan h3{margin:0;font-size:clamp(26px,3vw,38px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05}
 .scan .sub{margin:10px 0 0;opacity:.75;max-width:60ch}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
-.steps div{border-top:4px solid var(--red);padding-top:14px}
+.steps div{border-top:4px solid #ff4a63;padding-top:14px}
 .steps b{display:block;font-size:19px;font-weight:800;font-stretch:112%}
 .steps p{margin:8px 0 0;font-size:15px;opacity:.85}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -220,7 +221,8 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 @media (prefers-reduced-motion:reduce){.site .u:hover::after,.site .u:focus-visible::after{animation:uline .7s cubic-bezier(.65,0,.25,1)!important}.site .u:hover .ar b,.site .u:focus-visible .ar b{animation:uarr .55s cubic-bezier(.65,0,.25,1)!important}}
 .site .p{margin:12px 0 0;color:var(--soft)}
 .site .t{margin:12px 0 0;font-size:14px;font-weight:600}
-.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;grid-column:2}
+.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.more{grid-column:2}.more summary{display:none}
 .lists h4{margin:0 0 6px;font-size:14px;font-weight:800;border-top:3px solid var(--ink);padding-top:8px}
 .lists ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45}
 .lists li{padding:5px 0;border-bottom:1px solid var(--hair)}
@@ -228,7 +230,8 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 .lists.one ul{columns:2;column-gap:20px}
 .lists.one li{break-inside:avoid}
 .tile{aspect-ratio:5/3;display:grid;place-items:center;background:#c2501f;color:#fff;font-weight:800;font-stretch:125%;font-size:clamp(40px,6vw,72px);letter-spacing:-.03em}
-@media(max-width:900px){.site{grid-template-columns:minmax(0,1fr)}.site .bw{grid-row:auto}.lists{grid-column:auto}}
+@media(max-width:900px){.site{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}.site .bw{grid-row:auto}.more{grid-column:1/-1}}
+@media(max-width:640px){.site{grid-template-columns:minmax(0,1fr)}.site .u{padding-top:10px}.more summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-block:1px solid var(--hair);font-weight:700;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}.more[open] summary::after{content:"\2212"}.more .lists{margin-top:16px}}
 @media(max-width:560px){.lists,.lists.one{grid-template-columns:minmax(0,1fr)}.lists.one ul{columns:1}}
 .sites.pin{padding-block:0;overflow-x:clip}
 .sites.pin>.wrap{position:sticky;top:var(--nh,58px);height:calc(100vh - var(--nh,58px));display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:12px}
@@ -278,7 +281,7 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
   <div class="sec-h"><h2>What I work with</h2><p class="lead">The tools behind the apps and sites above. "Top skill" marks the ones on my LinkedIn profile.</p></div>
   <div class="cols">
     <div><h3>Mobile apps</h3><p>Cross-platform apps for iOS, Android and the web.</p><ul><li class="top">Flutter</li><li>Dart and GetX</li><li>Firebase: messaging, crash reports, remote config, AI</li><li>Barcode scanning with ML Kit and html5-qrcode</li><li>Directus and REST APIs</li><li>Installable web apps (PWA)</li></ul></div>
-    <div><h3>WordPress and e-commerce</h3><p>Full sites, stores and the plugins they need.</p><ul><li class="top">WordPress</li><li>WooCommerce</li><li>Custom plugins in PHP</li><li>Elementor Pro and theme builder</li><li>ACF and custom post types</li><li>LearnWorlds API and single sign-on</li></ul></div>
+    <div><h3>WordPress and <span style="white-space:nowrap">e-commerce</span></h3><p>Full sites, stores and the plugins they need.</p><ul><li class="top">WordPress</li><li>WooCommerce</li><li>Custom plugins in PHP</li><li>Elementor Pro and theme builder</li><li>ACF and custom post types</li><li>LearnWorlds API and single sign-on</li></ul></div>
     <div><h3>Frontend</h3><p>Where I started, and still use every day.</p><ul><li class="top">JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive layouts</li><li>Third-party embeds and integrations</li></ul></div>
   </div>
 </div></section>
@@ -289,7 +292,7 @@ footer h2{font-size:clamp(48px,8vw,112px);font-stretch:118%;line-height:.9;lette
 footer .big{display:inline-block;margin-top:28px;font-size:clamp(22px,3.4vw,44px);font-weight:800;font-stretch:112%;color:#fff;text-decoration:none;border-bottom:4px solid #fff;overflow-wrap:anywhere;letter-spacing:-.02em}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;padding-top:18px;border-top:2px solid rgb(255 255 255/.5);font-weight:600}
 footer .row a{color:#fff}
-footer .row span{opacity:.85}
+@media(max-width:640px){footer .big{font-size:clamp(17px,5.6vw,30px);font-stretch:100%;white-space:nowrap;border-bottom-width:3px}footer h2{font-size:clamp(40px,12.5vw,60px)}footer .row{display:grid;gap:4px}footer .row a{padding:8px 0;justify-self:start}}
 </style>
 <footer class="band" id="contact"><div class="wrap">
   <h2>Have an app<br>or a site to build?</h2>
@@ -315,9 +318,11 @@ const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
 document.getElementById("rail").innerHTML=sites.map(s=>`<article class="site">
 ${s.img?`<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><img src="img/${esc(s.img)}" alt="${esc(s.n)} home page" width="1000" height="600" loading="lazy"></div>`:`<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><div class="tile">${esc(s.n)}</div></div>`}
 <div><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p class="p">${esc(s.p)}</p><a class="u" href="${esc(s.u)}" target="_blank" rel="noopener">${esc(host(s.u))}<span class="ar" aria-hidden="true"><b>↗</b></span></a><p class="t">${esc(s.t)}</p></div>
-<div class="lists${s.b?"":" one"}"><div><h4>On the site</h4><ul>${li(s.f)}</ul></div>${s.b?`<div><h4>Behind the scenes</h4><ul>${li(s.b)}</ul></div>`:""}</div>
+<details class="more" open><summary>What it does</summary><div class="lists${s.b?"":" one"}"><div><h4>On the site</h4><ul>${li(s.f)}</ul></div>${s.b?`<div><h4>Behind the scenes</h4><ul>${li(s.b)}</ul></div>`:""}</div></details>
 </article>`).join("");
 
+const phone=matchMedia("(max-width:640px)"),fold=()=>document.querySelectorAll(".more").forEach(d=>d.open=!phone.matches);
+fold();phone.addEventListener("change",fold);
 const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const nav=document.querySelector("nav"),prog=document.getElementById("prog");
 const sec=document.getElementById("sites"),swrap=sec.querySelector(".wrap"),rail=document.getElementById("rail"),hint=sec.querySelector(".hint i");
