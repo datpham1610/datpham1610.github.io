@@ -52,8 +52,6 @@ h2{font-size:clamp(34px,4.6vw,56px);text-wrap:balance}
 .bw.tilt{box-shadow:var(--sx,0px) var(--sy,18px) 40px -22px rgb(0 0 0/.45)}
 .ph.tilt{box-shadow:0 0 0 1px light-dark(transparent,#3a3a3a),var(--sx,0px) var(--sy,22px) 44px -22px rgb(0 0 0/.55)}
 .tilt.on{transition:transform .12s linear,box-shadow .12s linear}
-.fx .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.fx .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -79,27 +77,19 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 
 <style>
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero .kicker{font-weight:600;font-size:17px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
-.hero .kicker i{width:10px;height:10px;background:var(--red);flex:none}
 .hero h1{font-size:clamp(68px,10.5vw,150px);line-height:.88;font-stretch:118%;letter-spacing:-.035em}
 .hero .lead{color:var(--ink);font-size:clamp(18px,1.7vw,22px);margin-top:24px;max-width:34ch}
 .hero .lead em{font-style:normal;color:var(--red)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .cta .btn{gap:.3em}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;margin-top:44px;border-top:4px solid var(--ink);padding-top:14px}
-.stats b{display:block;font-size:clamp(28px,2.9vw,48px);font-weight:800;font-stretch:108%;white-space:nowrap;line-height:1;letter-spacing:-.03em}
-.stats span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}
 .stage{position:relative;aspect-ratio:1/1.02;max-width:600px;justify-self:end;width:100%}
 .stage>*{position:absolute;will-change:transform}
-.stage .bw{width:88%;right:0;top:4%;rotate:-2deg}
-.stage .bw.two{width:62%;right:auto;left:0;top:auto;bottom:4%;rotate:2deg}
-.stage .ph.b{width:29%;right:3%;bottom:0;rotate:-4deg}
-.stick{z-index:3;width:116px;height:116px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;left:50%;top:47%;rotate:-12deg;padding:10px}
+.stage .bw{width:88%;right:0;top:4%;rotate:0deg}
+.stage .bw.two{width:62%;right:auto;left:0;top:auto;bottom:4%;rotate:0deg}
+.stage .ph.b{width:29%;right:3%;bottom:0;rotate:0deg}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{justify-self:stretch;max-width:560px;order:2}.hero .copy{display:contents}.hero .top{order:1}.stats{order:3;margin-top:8px}}
-.stats em{font-style:normal}.stats .sm{display:none}
 @media(max-width:600px){
 .hero{padding-top:28px}
-.hero .kicker{font-size:15px;margin-bottom:12px}
 .hero .lead{margin-top:16px;font-size:17px}
 .cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
 .cta .btn{justify-content:center;padding:0 6px;font-size:15px}
@@ -108,43 +98,24 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 .cta .dl{display:none}
 .stage{aspect-ratio:1/.8}
 .stage .bw{width:100%;top:0;right:0;rotate:0deg}
-.stage .bw.two,.stick{display:none}
-.stage .ph.b{width:34%;right:4%;bottom:0;rotate:-3deg}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top-width:3px;padding-top:12px}
-.stats b{font-size:26px;font-stretch:100%}
-.stats .lg{display:none}.stats .sm{display:inline}
-.stats span{font-size:13px;margin-top:4px}
+.stage .bw.two{display:none}
+.stage .ph.b{width:34%;right:4%;bottom:0;rotate:0deg}
 }
 </style>
 <header class="band hero" id="top"><div class="wrap">
   <div class="copy">
     <div class="top">
-      <p class="kicker"><i></i>Mobile &amp; web developer, Ho Chi Minh City</p>
       <h1>Dat<br>Pham</h1>
-      <p class="lead">I build <em>Flutter apps</em> for iOS, Android and the web, and <em>WordPress sites</em> that businesses run on. Mobile Application Developer at Orthian.</p>
+      <p class="lead">Mobile developer at Orthian in Ho Chi Minh City. I work on Flutter apps and build WordPress sites.</p>
       <div class="cta"><a class="btn r" href="#work">See my work</a><a class="btn" href="mailto:datpham16102000@gmail.com">Email me</a><a class="btn" href="Dat-Pham-CV.pdf" target="_blank" rel="noopener"><span class="dl">Download</span>CV</a><a class="btn" href="https://www.linkedin.com/in/dat-pham-3b8aa6303/" target="_blank" rel="noopener">LinkedIn</a></div>
-    </div>
-    <div class="stats" id="stats">
-      <div><b>2018</b><span><em class="lg">Building for the web since</em><em class="sm">Web since</em></span></div>
-      <div><b>2</b><span><em class="lg">Flutter apps in production</em><em class="sm">Flutter apps</em></span></div>
-      <div><b>8</b><span><em class="lg">Websites built</em><em class="sm">Websites</em></span></div>
-      <div><b>3</b><span><em class="lg">Platforms: iOS, Android, web</em><em class="sm">Platforms</em></span></div>
     </div>
   </div>
   <div class="stage" id="stage" aria-hidden="true">
     <div class="bw" data-d=".05"><div class="bar"><i></i><i></i><i></i><span>thekyurahouse.com</span></div><img src="img/kyura.jpg" alt=""></div>
     <div class="bw two" data-d="-.06"><div class="bar"><i></i><i></i><i></i><span>orthian.vn</span></div><img src="img/orthian.jpg" alt=""></div>
     <div class="ph b" data-d="-.12"><img src="img/ecoswap-welcome.jpg" alt=""></div>
-    <div class="stick" data-d="-.2">Flutter + WordPress</div>
   </div>
 </div></header>
-
-<style>
-.now{background:var(--inv);color:var(--inv-ink);padding:14px max(5vw,16px)}
-.now .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:600}
-.now b{color:#ff5a70}
-</style>
-<div class="now"><div class="wrap"><span><b>Now</b> Mobile Application Developer at Orthian, since April 2024</span><span>Flutter, GetX, Firebase, WordPress, WooCommerce</span></div></div>
 
 <style>
 .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;border-top:4px solid var(--ink);padding-top:18px;margin-bottom:clamp(28px,4vw,56px)}
@@ -173,7 +144,7 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <div class="sec-h"><h2>Apps I work on</h2><p class="lead">Flutter apps that run in production on iOS, Android and the web. Some are internal client tools, so only public work is shown here.</p></div>
+  <div class="sec-h"><h2>Apps I work on</h2><p class="lead">EcoSwap is public. The other app I work on is internal, so I only describe the scanner I wrote for it.</p></div>
   <article class="case">
     <div>
       <p class="label">Public app · App Store and Google Play</p>
@@ -189,8 +160,8 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
     <div class="solo"><div class="ph"><img src="img/ecoswap-welcome.jpg" width="460" height="995" alt="EcoSwap welcome screen: trade in your old device in three steps" loading="lazy"></div></div>
   </article>
   <article class="scan">
-    <h3>A barcode scanner for every platform</h3>
-    <p class="sub">I built IMEI and serial number scanning for a client's internal Flutter app. No single library worked well everywhere, so each platform gets its own camera pipeline.</p>
+    <h3>IMEI and serial scanner</h3>
+    <p class="sub">Part of an internal Flutter app that runs on iOS, Android and in the browser. Each platform uses a different camera library.</p>
     <div class="steps">
       <div><b>Web and PWA</b><p>An embedded camera page using html5-qrcode, with a scan box, torch and zoom. Results reach Flutter through postMessage.</p></div>
       <div><b>Android</b><p>mobile_scanner on CameraX and ML Kit, at 1080p with auto-zoom for dense codes.</p></div>
@@ -207,8 +178,6 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 .hint i::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--sp,0));transform-origin:0 50%}
 .rail{display:grid;gap:clamp(40px,5vw,72px)}
 .site{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px 36px;align-items:start}
-.site .bw{grid-row:span 2}
-.site .k{font-size:15px;font-weight:700;color:var(--red);margin:0}
 .site h3{font-size:clamp(30px,3.2vw,42px);font-stretch:118%;margin-top:4px}
 .site .u{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:2px 0 5px;font-weight:700;font-size:15px;text-decoration:none}
 .site .u::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform-origin:100% 50%}
@@ -221,19 +190,11 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 @keyframes uarr{0%{transform:none}45%{transform:translate(110%,-110%)}46%{transform:translate(-110%,110%)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.site .u:hover::after,.site .u:focus-visible::after{animation:uline .7s cubic-bezier(.65,0,.25,1)!important}.site .u:hover .ar b,.site .u:focus-visible .ar b{animation:uarr .55s cubic-bezier(.65,0,.25,1)!important}}
 .site .p{margin:12px 0 0;color:var(--soft)}
-.site .t{margin:12px 0 0;font-size:14px;font-weight:600}
-.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.more{grid-column:2}.more summary{display:none}
-.lists h4{margin:0 0 6px;font-size:14px;font-weight:800;border-top:3px solid var(--ink);padding-top:8px}
-.lists ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45}
-.lists li{padding:5px 0;border-bottom:1px solid var(--hair)}
-.lists.one{grid-template-columns:minmax(0,1fr)}
-.lists.one ul{columns:2;column-gap:20px}
-.lists.one li{break-inside:avoid}
-.tile{aspect-ratio:5/3;display:grid;place-items:center;background:#c2501f;color:#fff;font-weight:800;font-stretch:125%;font-size:clamp(40px,6vw,72px);letter-spacing:-.03em}
-@media(max-width:900px){.site{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}.site .bw{grid-row:auto}.more{grid-column:1/-1}}
-@media(max-width:640px){.site{grid-template-columns:minmax(0,1fr)}.site .u{padding-top:10px}.more summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-block:1px solid var(--hair);font-weight:700;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}.more[open] summary::after{content:"\2212"}.more .lists{margin-top:16px}}
-@media(max-width:560px){.lists,.lists.one{grid-template-columns:minmax(0,1fr)}.lists.one ul{columns:1}}
+.site .t{margin:14px 0 0;font-size:14px;color:var(--soft)}
+.did{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--hair)}
+.did li{padding:9px 0;border-bottom:1px solid var(--hair)}
+.site .p{font-size:17px}
+@media(max-width:640px){.site{grid-template-columns:minmax(0,1fr)}.site .u{padding-top:10px}}
 .sites.pin{padding-block:0;overflow-x:clip}
 .sites.pin>.wrap{position:sticky;top:var(--nh,58px);height:calc(100vh - var(--nh,58px));display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:12px}
 .sites.pin .sec-h{margin-bottom:0}
@@ -242,7 +203,7 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 .sites.pin .site{flex:0 0 min(1060px,84vw)}
 </style>
 <section class="band sites" id="sites"><div class="wrap">
-  <div class="sec-h"><h2>Websites I built</h2><p class="lead">Full builds for my agency and its clients across media, education, retail, medical devices and travel, mostly WordPress with custom plugins where the stock ones fell short.</p></div>
+  <div class="sec-h"><h2>Websites I built</h2><p class="lead">Eight sites, mostly on WordPress. Vietsuccess is first because of its LearnWorlds integration.</p></div>
   <p class="hint" aria-hidden="true"><i></i>Keep scrolling to move through the sites</p>
   <div class="rail" id="rail"></div>
 </div></section>
@@ -260,7 +221,7 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 @media(max-width:700px){.tt li{grid-template-columns:minmax(0,1fr)}.tt .w{text-align:left}}
 </style>
 <section class="band" id="experience"><div class="wrap">
-  <div class="sec-h"><h2>Experience</h2><p class="lead">Started as a frontend web developer in 2018, moved to mobile in 2024, and still build for the web.</p></div>
+  <h2 style="margin-bottom:clamp(20px,3vw,36px)">Experience</h2>
   <ol class="tt">
     <li class="cur"><div class="y">2024</div><div><h3>Orthian</h3><p>Mobile Application Developer · Flutter apps and client WordPress sites</p></div><div class="w">Apr 2024 – now<span>Vietnam</span></div></li>
     <li><div class="y">2020</div><div><h3>ALLGROW LABO Co., Ltd.</h3><p>Frontend Web Developer</p></div><div class="w">Dec 2020 – May 2023<span>2 years 6 months</span></div></li>
@@ -269,22 +230,19 @@ nav a.mail{color:#fff;background:var(--btn);padding:9px 16px}
 </div></section>
 
 <style>
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.cols div{border-top:4px solid var(--ink);padding-top:14px}
-.cols h3{font-size:24px}
-.cols p{margin:8px 0 14px;color:var(--soft);font-size:15px}
-.cols ul{list-style:none;margin:0;padding:0}
-.cols li{padding:7px 0;border-bottom:1px solid var(--hair);font-weight:600}
-.cols li.top::after{content:"Top skill";float:right;font-size:13px;color:var(--red);font-weight:700}
-@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sk{margin:0;border-top:4px solid var(--ink)}
+.sk div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.sk dt{font-size:22px;font-weight:800;font-stretch:112%}
+.sk dd{margin:0;font-size:17px}
+@media(max-width:700px){.sk div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="skills" style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><h2>What I work with</h2><p class="lead">The tools behind the apps and sites above. "Top skill" marks the ones on my LinkedIn profile.</p></div>
-  <div class="cols">
-    <div><h3>Mobile apps</h3><p>Cross-platform apps for iOS, Android and the web.</p><ul><li class="top">Flutter</li><li>Dart and GetX</li><li>Firebase: messaging, crash reports, remote config, AI</li><li>Barcode scanning with ML Kit and html5-qrcode</li><li>Directus and REST APIs</li><li>Installable web apps (PWA)</li></ul></div>
-    <div><h3>WordPress and <span style="white-space:nowrap">e-commerce</span></h3><p>Full sites, stores and the plugins they need.</p><ul><li class="top">WordPress</li><li>WooCommerce</li><li>Custom plugins in PHP</li><li>Elementor Pro and theme builder</li><li>ACF and custom post types</li><li>LearnWorlds API and single sign-on</li></ul></div>
-    <div><h3>Frontend</h3><p>Where I started, and still use every day.</p><ul><li class="top">JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive layouts</li><li>Third-party embeds and integrations</li></ul></div>
-  </div>
+  <h2 style="margin-bottom:clamp(20px,3vw,36px)">Skills</h2>
+  <dl class="sk">
+    <div><dt>Mobile</dt><dd>Flutter, Dart, GetX, Firebase (Messaging, Crashlytics, Remote Config), ML Kit, Directus, REST APIs, PWA</dd></div>
+    <div><dt>WordPress</dt><dd>WooCommerce, plugins in PHP, Elementor Pro, ACF, custom post types, LearnWorlds API, single sign-on</dd></div>
+    <div><dt>Frontend</dt><dd>JavaScript, HTML, CSS</dd></div>
+  </dl>
 </div></section>
 
 <style>
@@ -296,7 +254,7 @@ footer .row a{color:#fff}
 @media(max-width:640px){footer .big{font-size:clamp(17px,5.6vw,30px);font-stretch:100%;white-space:nowrap;border-bottom-width:3px}footer h2{font-size:clamp(40px,12.5vw,60px)}footer .row{display:grid;gap:4px}footer .row a{padding:8px 0;justify-self:start}}
 </style>
 <footer class="band" id="contact"><div class="wrap">
-  <h2>Have an app<br>or a site to build?</h2>
+  <h2>Contact</h2>
   <a class="big" href="mailto:datpham16102000@gmail.com">datpham16102000@gmail.com</a>
   <div class="row"><a href="Dat-Pham-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a href="https://www.linkedin.com/in/dat-pham-3b8aa6303/" target="_blank" rel="noopener">LinkedIn</a><span>Ho Chi Minh City, Vietnam</span><span>© 2026 Dat Pham</span></div>
 </div></footer>
@@ -305,25 +263,22 @@ footer .row a{color:#fff}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sites=[
-  {n:"Orthian",k:"Agency website",u:"https://orthian.vn",img:"orthian.jpg",p:"Website for Orthian, the digital agency I work at: services, portfolio, insights and a way for new clients to start a project.",f:["Project enquiry form: service, budget range and project details","Meeting booking and newsletter signup with privacy consent","Services, portfolio and insights with category filters","Client testimonials and results counters","Smooth scrolling and a branded page loader","English and Vietnamese"],t:"WordPress, Elementor Pro, ElementsKit, Contact Form 7, Mailchimp, Lenis"},
-  {n:"SingCham Vietnam",k:"Chamber of commerce",u:"https://singchamvn.org",img:"singcham.jpg",p:"Website for the Singapore Chamber of Commerce in Vietnam, with offices in Ho Chi Minh City and Hanoi.",f:["Membership programme, sign-up and member login","Upcoming events and an event gallery","Member company directory","Committees, annual reports and news"],b:["Custom content types for members, committees, partners, donors, reports and event recaps","Events calendar plugin customised for the chamber","Annual reports as page-turning flipbooks"],t:"WordPress, Elementor Pro, ACF, CPT UI, Modern Events Calendar, Contact Form 7"},
-  {n:"Vietsuccess",k:"Business media and learning",u:"https://vietsuccess.asia",img:"vietsuccess.jpg",p:"A Vietnamese platform for business, finance, career and leadership content, with podcasts and courses.",f:["Premium Podcast: buy here, watch on the learning platform, with a purchased badge and an account page","Premium membership with paywalled articles","Articles in ten topic sections, podcasts and events","Login and sign-up popups with Google sign-in"],b:["Custom LearnWorlds to WooCommerce sync plugin for courses, bundles, thumbnails and user groups","Single sign-on from WordPress to LearnWorlds, auto-enrolment after payment","Custom content types for podcasts, events, courses and course orders","Company invoice requests on orders"],t:"WordPress, WooCommerce, Elementor, ACF, LearnWorlds API, SSO, Memberships"},
-  {n:"Vietsuccess Learning",k:"Online academy",u:"https://learning.vietsuccess.asia",img:"learning.jpg",p:"The course platform that sits alongside Vietsuccess, with practical courses taught in Vietnamese.",f:["Course catalogue by topic, plus course bundles","Trainer profiles","Google or email login, with password reset","Learner registration form","Training packages for organisations, with certificates","Podcast player set up for the Premium Podcast"],t:"LearnWorlds, Vietnamese and English"},
-  {n:"LURA Living",k:"E-commerce",u:"https://lura.vn",img:"lura.jpg",p:"Online shop for European crystal and glassware, plus corporate gifts with custom logos.",f:["Catalogue by category, collection and brand","Product variants, price ranges and sale badges","Cart, customer accounts and wishlist","Search and price filters","Corporate gifting section","Shopping and payment guides"],t:"WordPress, WooCommerce"},
-  {n:"NDent",k:"Medical devices",u:"https://ndent.vn/vi/",img:"ndent.jpg",p:"Distributor website for a dental implant brand, aimed at dentists and clinics.",f:["Product pages and a downloadable catalogue","Quote request form for clinics","Partner clinic map with a distance search","Dental education events and news","Vietnamese and English versions"],t:"WordPress, Elementor, store locator"},
-  {n:"DUWA",k:"Manufacturer catalogue",u:"https://duwa.vn",img:"duwa.jpg",p:"Catalogue website for a sandal manufacturer founded in 2005 that sells wholesale in Vietnam and abroad.",f:["Products in three collections: ultra-light EVA, classic EVA and PVC","Featured products and collection pages","Product filters and detail pages","Downloadable PDF catalogue","Vietnamese and English versions"],t:"WordPress, WooCommerce, Elementor, TranslatePress"},
-  {n:"The Kyura House",k:"Travel",u:"https://thekyurahouse.com",img:"kyura.jpg",p:"Small-group journeys to India, Nepal, Bhutan and Ladakh, many with a Buddhist theme.",f:["Tour listings with price and duration","Filters by month, trip type, age and interests","Request form for a custom trip","Destinations, travel guides and gallery","Messenger and Zalo contact buttons"],t:"WordPress, custom post types, Slider Revolution"}
+  {"n": "Vietsuccess", "u": "https://vietsuccess.asia", "img": "vietsuccess.jpg", "p": "Business and career media site with podcasts, paid articles and courses.", "f": ["A plugin that syncs courses, bundles and user groups from LearnWorlds into WooCommerce", "Single sign-on from WordPress to LearnWorlds", "Automatic enrolment once a payment goes through", "Premium Podcast, bought here and watched on the learning site"], "t": "WordPress, WooCommerce, Elementor, ACF, LearnWorlds API"},
+  {"n": "SingCham Vietnam", "u": "https://singchamvn.org", "img": "singcham.jpg", "p": "Member site for the Singapore Chamber of Commerce in Vietnam.", "f": ["Separate content types for members, committees, partners, donors and annual reports", "Modern Events Calendar with custom changes", "Member directory and login"], "t": "WordPress, Elementor Pro, ACF, Contact Form 7"},
+  {"n": "LURA Living", "u": "https://lura.vn", "img": "lura.jpg", "p": "Online shop for European crystal and glassware.", "f": ["Product variants, wishlist and customer accounts", "Filters by price, collection and brand", "A section for corporate gifts with printed logos"], "t": "WordPress, WooCommerce"},
+  {"n": "NDent", "u": "https://ndent.vn/vi/", "img": "ndent.jpg", "p": "Site for a distributor of Nobel Biocare dental implants.", "f": ["Map of partner clinics, searchable by distance", "Quote requests from clinics", "Vietnamese and English"], "t": "WordPress, Elementor"},
+  {"n": "The Kyura House", "u": "https://thekyurahouse.com", "img": "kyura.jpg", "p": "Small-group tours to India, Nepal, Bhutan and Ladakh.", "f": ["Tours filtered by month, trip type and age group", "Request form for a custom trip"], "t": "WordPress, custom post types"},
+  {"n": "DUWA", "u": "https://duwa.vn", "img": "duwa.jpg", "p": "Product catalogue for a sandal manufacturer.", "f": ["Three collections with product filters", "PDF catalogue download", "Vietnamese and English"], "t": "WordPress, WooCommerce, Elementor, TranslatePress"},
+  {"n": "Vietsuccess Learning", "u": "https://learning.vietsuccess.asia", "img": "learning.jpg", "p": "The course platform that Vietsuccess connects to.", "f": ["Podcast player for the Premium Podcast", "Course catalogue and bundles"], "t": "LearnWorlds"},
+  {"n": "Orthian", "u": "https://orthian.vn", "img": "orthian.jpg", "p": "The site of the agency I work at.", "f": ["Project enquiry form with service and budget", "Portfolio and articles with filters", "English and Vietnamese"], "t": "WordPress, Elementor Pro, Contact Form 7"}
 ];
 const host=u=>u.replace(/^https:\/\//,"").replace(/\/.*$/,"");
 const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
 document.getElementById("rail").innerHTML=sites.map(s=>`<article class="site">
-${s.img?`<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><img src="img/${esc(s.img)}" alt="${esc(s.n)} home page" width="1000" height="600" loading="lazy"></div>`:`<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><div class="tile">${esc(s.n)}</div></div>`}
-<div><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p class="p">${esc(s.p)}</p><a class="u" href="${esc(s.u)}" target="_blank" rel="noopener">${esc(host(s.u))}<span class="ar" aria-hidden="true"><b>↗</b></span></a><p class="t">${esc(s.t)}</p></div>
-<details class="more" open><summary>What it does</summary><div class="lists${s.b?"":" one"}"><div><h4>On the site</h4><ul>${li(s.f)}</ul></div>${s.b?`<div><h4>Behind the scenes</h4><ul>${li(s.b)}</ul></div>`:""}</div></details>
+<div class="bw"><div class="bar"><i></i><i></i><i></i><span>${esc(host(s.u))}</span></div><img src="img/${esc(s.img)}" alt="${esc(s.n)} home page" width="1000" height="600" loading="lazy"></div>
+<div><h3>${esc(s.n)}</h3><p class="p">${esc(s.p)}</p><ul class="did">${li(s.f)}</ul><p class="t">${esc(s.t)}</p><a class="u" href="${esc(s.u)}" target="_blank" rel="noopener">${esc(host(s.u))}<span class="ar" aria-hidden="true"><b>↗</b></span></a></div>
 </article>`).join("");
 
-const phone=matchMedia("(max-width:640px)"),fold=()=>document.querySelectorAll(".more").forEach(d=>d.open=!phone.matches);
-fold();phone.addEventListener("change",fold);
 const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const nav=document.querySelector("nav"),prog=document.getElementById("prog");
 const sec=document.getElementById("sites"),swrap=sec.querySelector(".wrap"),rail=document.getElementById("rail"),hint=sec.querySelector(".hint i");
@@ -331,13 +286,6 @@ const stage=document.getElementById("stage"),layers=[...stage.children];
 const links=[...nav.querySelectorAll(".links a[href^='#']")];
 let pinned=false,over=0;
 
-if(motion&&"IntersectionObserver" in window){
-  const els=document.querySelectorAll(".sec-h,.case>div,.scan,.steps>div,.tt li,.cols>div,footer .wrap>*");
-  els.forEach(el=>{el.classList.add("rv");const i=[...el.parentNode.children].indexOf(el);el.style.transitionDelay=(i%4)*90+"ms";});
-  document.documentElement.classList.add("fx");
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px"});
-  els.forEach(el=>io.observe(el));
-}
 
 const tiltOK=()=>motion&&innerWidth>=900&&matchMedia("(hover: hover) and (pointer: fine)").matches;
 document.querySelectorAll(".stage .bw,.stage .ph,.solo .ph,.site .bw").forEach(el=>{
